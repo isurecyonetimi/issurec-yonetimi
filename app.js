@@ -4970,8 +4970,9 @@ async function loadReportWorkRecordsFromFirebase() {
     tasks.forEach((task) => {
       const permission = companyPermissions[task];
 
-      // Yalnızca görüntüleme veya işlem izni olan görevleri say.
-      if (permission !== 'gor' && permission !== 'islem') {
+      // Yalnızca işlem yapma yetkisi olan görevleri say.
+      // Sadece görüntüleme yetkisi olan görevler eksik sayılmaz.
+      if (permission !== 'islem') {
         return;
       }
 
