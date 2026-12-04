@@ -9747,3 +9747,58 @@ button:disabled,
     animation: none;
   }
 }
+/* ===== Hareketli Noel Baba ve geyik ===== */
+
+#santa-sleigh {
+  position: fixed;
+  top: 16vh;
+  left: -280px;
+  z-index: 100000;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  animation: santa-sleigh-travel 38s linear infinite;
+}
+
+#santa-sleigh img {
+  display: block;
+  width: 230px;
+  height: auto;
+  pointer-events: none;
+}
+
+@keyframes santa-sleigh-travel {
+  0%, 65% {
+    left: -280px;
+    top: 16vh;
+    opacity: 0;
+  }
+
+  68% {
+    opacity: 1;
+  }
+
+  72% {
+    left: -260px;
+    top: 16vh;
+    opacity: 1;
+  }
+
+  90% {
+    left: calc(100vw + 260px);
+    top: 23vh;
+    opacity: 1;
+  }
+
+  94%, 100% {
+    left: calc(100vw + 280px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #santa-sleigh {
+    display: none;
+    animation: none;
+  }
+}

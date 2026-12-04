@@ -10666,7 +10666,7 @@ function renderDashboard(active = 'Yönetim Paneli') {
 
         .then(() => {
 
-          /*
+            /*
            * Yıl / Dönem Yönetimi kişiye özel olduğu için
            * burada sadece mevcut planları yükle.
            * Gerçek zamanlı ortak dinleme yapılmıyor.
@@ -10675,9 +10675,16 @@ function renderDashboard(active = 'Yönetim Paneli') {
 
         })
 
+        .then(() => {
+
+          // Rapor yetkilerini Firebase'den yükle.
+          return loadPermissionMatrixFromFirebase();
+
+        })
 
         .then(() => {
 
+          // Rapor kayıtlarını yükle.
           return loadReportWorkRecordsFromFirebase();
 
         })
