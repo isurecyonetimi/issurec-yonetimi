@@ -9692,3 +9692,58 @@ button:disabled,
 [data-scoring-details][hidden] {
   display: none !important;
 }
+
+
+/* ===== Yilbasi temasi: hafif kar yagisi ===== */
+#snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+#snowfall::before,
+#snowfall::after {
+  content: "";
+  position: absolute;
+  inset: -320px 0 0;
+  display: block;
+  background-repeat: repeat;
+  pointer-events: none;
+  will-change: background-position;
+}
+
+#snowfall::before {
+  opacity: 0.48;
+  background-image:
+    radial-gradient(2px 2px at 25px 35px, rgba(255,255,255,.95) 55%, transparent 60%),
+    radial-gradient(2px 2px at 115px 85px, rgba(190,215,230,.85) 55%, transparent 60%),
+    radial-gradient(3px 3px at 205px 155px, rgba(255,255,255,.9) 55%, transparent 60%),
+    radial-gradient(2px 2px at 285px 245px, rgba(205,225,238,.9) 55%, transparent 60%);
+  background-size: 320px 320px;
+  animation: snowfall-fall 18s linear infinite;
+}
+
+#snowfall::after {
+  opacity: 0.34;
+  background-image:
+    radial-gradient(3px 3px at 45px 65px, rgba(255,255,255,.95) 55%, transparent 60%),
+    radial-gradient(2px 2px at 155px 185px, rgba(190,215,230,.9) 55%, transparent 60%),
+    radial-gradient(4px 4px at 265px 115px, rgba(255,255,255,.9) 55%, transparent 60%);
+  background-size: 410px 410px;
+  animation: snowfall-fall 27s linear infinite;
+}
+
+@keyframes snowfall-fall {
+  from { background-position: 0 0; }
+  to { background-position: 38px 320px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #snowfall::before,
+  #snowfall::after {
+    animation: none;
+  }
+}
